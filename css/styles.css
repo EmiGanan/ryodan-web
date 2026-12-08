@@ -583,6 +583,9 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   .band__track, .sc-flow path, .art .flow, .art .pk, .art .w-hit, .art .scan, .art .bar, .art .subj, .art .rec { animation: none !important; }
-  .band__track { flex-wrap: wrap; width: auto; }
-  .band__group:nth-child(2) { display: none; }
+  /* Banda quieta: centrada, con margen y que baje de renglón en vez de cortarse */
+  .band__track { display: block; width: auto; }
+  .band__group { flex-wrap: wrap; justify-content: center; gap: .5rem clamp(1rem, 2vw, 2rem); padding: clamp(1.1rem, 2.4vw, 1.75rem) var(--gutter); }
+  .band__group:nth-child(2), .band__group i:last-child { display: none; }
+  .band span { font-size: clamp(1.5rem, 2.7vw, 2.75rem); }
 }
