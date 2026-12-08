@@ -101,16 +101,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .dot--sm { width: 5px; height: 5px; box-shadow: 0 0 8px 1px rgba(238, 27, 36, .7); }
 @keyframes pulse { 50% { box-shadow: 0 0 4px 0 rgba(238, 27, 36, .35); opacity: .7; } }
 
-/* Retícula de fondo */
-.grid-bg { position: relative; isolation: isolate; background: var(--vacio); overflow: hidden; }
+/* Fondo: velo de luz suave (sin líneas). --gx/--gy mueven el resplandor rojo. */
+.grid-bg { --gx: 76%; --gy: 42%; position: relative; isolation: isolate; background: var(--vacio); overflow: hidden; }
 .grid-bg::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background-image:
-    linear-gradient(to right, rgba(237, 235, 232, .055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 235, 232, .055) 1px, transparent 1px);
-  background-size: 47px 47px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, rgba(0, 0, 0, .45));
-          mask-image: linear-gradient(to bottom, #000 55%, rgba(0, 0, 0, .45));
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 46% at var(--gx) var(--gy), rgba(238, 27, 36, .11), transparent 72%),
+    radial-gradient(ellipse 46% 38% at 6% -4%, rgba(237, 235, 232, .055), transparent 70%),
+    linear-gradient(180deg, #131213 0%, var(--vacio) 62%, #0a090a 100%);
 }
 
 /* Esquinas de visor (4 esquinas; superiores tenues, inferiores rojas) */
@@ -170,18 +168,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   min-height: clamp(36rem, calc(100svh - var(--nav-h)), 58rem);
   display: flex; align-items: center;
 }
-.hero::after {   /* luz roja que sigue al puntero */
+.hero::after {   /* luz roja difusa que sigue al puntero */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(circle 30rem at var(--mx) var(--my), rgba(238, 27, 36, .13), transparent 70%);
-}
-.hero__lit {     /* la retícula se enciende cerca del puntero */
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(237, 235, 232, .2) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 235, 232, .2) 1px, transparent 1px);
-  background-size: 47px 47px;
-  -webkit-mask-image: radial-gradient(circle 15rem at var(--mx) var(--my), #000, transparent);
-          mask-image: radial-gradient(circle 15rem at var(--mx) var(--my), #000, transparent);
+  background: radial-gradient(circle 34rem at var(--mx) var(--my), rgba(238, 27, 36, .085), transparent 70%);
 }
 .hero__in {
   display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
@@ -315,15 +304,8 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 
 .cap__art {
   position: relative; aspect-ratio: 360 / 210; margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-  background-color: rgba(237, 235, 232, .012);
+  background-color: rgba(237, 235, 232, .02);
   --ct: rgba(237, 235, 232, .3);
-}
-.cap__art::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(237, 235, 232, .035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 235, 232, .035) 1px, transparent 1px);
-  background-size: 20px 20px;
 }
 .cap__art .art { position: absolute; inset: 0; width: 100%; height: 100%; }
 
@@ -453,7 +435,7 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 .values p { margin-top: .6rem; font-size: .875rem; line-height: 1.55; color: #3f3d3f; max-width: 28ch; }
 
 /* Contacto */
-.contact { padding-block: clamp(5rem, 11vw, 8.5rem) clamp(2.5rem, 5vw, 3.5rem); }
+.contact { --gx: 14%; --gy: 62%; padding-block: clamp(5rem, 11vw, 8.5rem) clamp(2.5rem, 5vw, 3.5rem); }
 .contact__in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 3rem clamp(2rem, 5vw, 4.5rem); }
 .contact .kicker { margin-bottom: 1.25rem; }
 .contact__h { font-size: clamp(2.1rem, 5.4vw, 4rem); line-height: 1.02; }
