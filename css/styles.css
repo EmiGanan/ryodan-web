@@ -573,6 +573,19 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 .svc-list h3 { margin-top: .9rem; font-family: var(--f-display); font-weight: 600; font-size: 1.1875rem; line-height: 1.25; text-transform: uppercase; letter-spacing: .06em; }
 .svc-list p { margin-top: .6rem; color: var(--soft); font-size: .9375rem; line-height: 1.6; max-width: 36ch; }
 
+/* Más de tres conceptos: renglones de 2 y 3 sobre una cuadrícula de 6.
+   El generador marca cada concepto: __mitad (renglón de dos), __ini (empieza renglón),
+   __arriba / __abajo (antes / después del corte entre renglones). En móvil sigue la lista de una columna. */
+@media (min-width: 52.0625rem) {
+  .svc-list--filas { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .svc-list--filas li { grid-column: span 2; }
+  .svc-list--filas .svc-list__mitad { grid-column: span 3; }
+  .svc-list--filas .svc-list__mitad p { max-width: 46ch; }
+  .svc-list--filas .svc-list__ini { border-left: 0; padding-left: 0; }
+  .svc-list--filas .svc-list__arriba { padding-bottom: clamp(1.75rem, 3vw, 2.25rem); }
+  .svc-list--filas .svc-list__abajo { border-top: 1px solid var(--linea); padding-top: clamp(1.75rem, 3vw, 2.25rem); }
+}
+
 /* Marcas: renglones completos y el último centrado; --pl / --pm = marcas por renglón */
 .brands { --per: var(--pl, 4); --gap: .75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: clamp(2rem, 4vw, 3rem); }
 .brands li {
