@@ -568,11 +568,18 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 .brands { --per: var(--pl, 4); --gap: .75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: clamp(2rem, 4vw, 3rem); }
 .brands li {
   position: relative; flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
-  display: flex; flex-direction: column; justify-content: center; gap: .3rem;
-  min-height: 5.5rem; padding: 1rem 1.15rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .85rem;
+  min-height: 7.5rem; padding: 1.25rem .9rem 1.1rem; text-align: center;
   border: 1px solid var(--linea); background: rgba(237, 235, 232, .018);
   transition: border-color .3s, background-color .3s;
 }
+.brands__mark { display: flex; align-items: center; justify-content: center; width: 100%; height: 2.75rem; }
+.brands__logo {           /* logotipos en blanco y del mismo peso visual (--h lo da cada uno) */
+  display: block; height: var(--h, 24px); width: auto; max-width: 100%; object-fit: contain;
+  filter: brightness(0) invert(1); opacity: .78;
+  transition: opacity .3s, transform .45s var(--ease);
+}
+.brands li:hover .brands__logo { opacity: 1; transform: scale(1.06); }
 .brands li::before {      /* esquina de visor que aparece al pasar el cursor */
   content: ""; position: absolute; top: -1px; left: -1px; width: 10px; height: 10px;
   border-top: 2px solid var(--rojo); border-left: 2px solid var(--rojo);
@@ -580,8 +587,8 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 }
 .brands li:hover { border-color: rgba(237, 235, 232, .2); background-color: rgba(237, 235, 232, .04); }
 .brands li:hover::before { opacity: 1; width: 18px; height: 18px; }
-.brands__name { font-family: var(--f-display); font-weight: 600; font-size: 1.0625rem; letter-spacing: .02em; line-height: 1.2; }
-.brands__line { font-size: .625rem; letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); }
+.brands__name { font-size: .625rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; line-height: 1.35; color: var(--tenue); }
+.brands__line { opacity: .7; }
 .brands__legal { margin-top: 1.75rem; font-size: .75rem; line-height: 1.5; color: var(--tenue); }
 
 .svc-cta { --gx: 16%; --gy: 55%; padding-block: clamp(4rem, 9vw, 6.5rem); border-top: 1px solid var(--linea); }
@@ -748,8 +755,10 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
   .values p { margin-top: .45rem; max-width: none; }
   .cta__code { margin-bottom: 1.1rem; }
   .brands { --per: 2; --gap: .5rem; }
-  .brands li { min-height: 4.5rem; padding: .85rem .9rem; }
-  .brands__name { font-size: .9375rem; }
+  .brands li { min-height: 6.25rem; padding: 1rem .6rem .9rem; gap: .7rem; }
+  .brands__mark { height: 2.4rem; }
+  .brands__logo { height: calc(var(--h, 24px) * .86); }
+  .brands__name { font-size: .5625rem; letter-spacing: .14em; }
   .svc-cta .cta { width: 100%; }
 }
 
