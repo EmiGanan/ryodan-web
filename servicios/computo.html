@@ -92,38 +92,29 @@
           </div>
         </div>
 
-        <div class="cap__art corners svc-hero__art in" data-vt="computo" aria-hidden="true">
+        <div class="cap__art svc-hero__art in" data-vt="computo" aria-hidden="true">
           <svg class="art" viewBox="0 0 360 210" focusable="false">
             <defs>
-              <linearGradient id="gscan" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ee1b24" stop-opacity="0"/>
-                <stop offset="1" stop-color="#ee1b24" stop-opacity=".3"/>
-              </linearGradient>
+              <linearGradient id="gscan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee1b24" stop-opacity="0"/><stop offset="1" stop-color="#ee1b24" stop-opacity=".34"/></linearGradient>
+              <clipPath id="chipclip"><rect x="24" y="62" width="84" height="84" rx="22"/></clipPath>
             </defs>
-            <text class="t" x="16" y="40">Diagnóstico</text>
-            <!-- resultados -->
-            <g class="rows">
-              <rect class="fh" x="16" y="62" width="7" height="7"/><path class="dim" d="M30 65.500H88"/>
-              <rect class="fh" x="16" y="88" width="7" height="7"/><path class="dim" d="M30 91.500H76"/>
-              <rect class="fa" x="16" y="114" width="7" height="7"/><path class="acc" d="M30 117.500H98"/>
-            </g>
-            <text class="t r" x="16" y="140">1 falla</text>
+            <text class="t" x="24" y="28">Diagnóstico</text>
+            <rect class="acc" x="24" y="36" width="72" height="17" rx="8.5"/>
+            <circle class="fa" cx="36" cy="44.5" r="2.8"/>
+            <text class="t r" x="45" y="47.5">1 falla</text>
             <!-- chip -->
-            <path class="dim" d="M126 56v-9M142 56v-9M158 56v-9M174 56v-9M190 56v-9M206 56v-9M126 154v9M142 154v9M158 154v9M174 154v9M190 154v9M206 154v9M118 68h-9M118 84h-9M118 100h-9M118 116h-9M118 132h-9M118 148h-9M214 68h9M214 84h9M214 100h9M214 116h9M214 132h9M214 148h9" transform="translate(0 0)"/>
-            <rect class="dr" style="--i:0" pathLength="1" x="118" y="56" width="96" height="98"/>
-            <rect class="dr" style="--i:2" pathLength="1" x="136" y="74" width="60" height="62"/>
-            <path class="dim" d="M156 74v62M176 74v62M136 95h60M136 115h60"/>
-            <text class="t" x="166" y="108" text-anchor="middle">CPU</text>
-            <!-- barrido -->
-            <g class="scan"><rect x="118" y="56" width="96" height="30" fill="url(#gscan)" stroke="none"/><path class="acc" d="M118 86H214"/></g>
-            <!-- medidores -->
-            <text class="t" x="244" y="64">CPU</text>
-            <rect class="dim" x="244" y="68" width="100" height="4"/><rect class="bar fh" style="--w:.62;animation-duration:3.1s" x="244" y="68" width="100" height="4"/>
-            <text class="t" x="244" y="94">MEM</text>
-            <rect class="dim" x="244" y="98" width="100" height="4"/><rect class="bar fh" style="--w:.45;animation-duration:4.3s" x="244" y="98" width="100" height="4"/>
-            <text class="t r" x="244" y="124">DSK</text>
-            <rect class="dim" x="244" y="128" width="100" height="4"/><rect class="bar fa" style="--w:.88;animation-duration:5.2s" x="244" y="128" width="100" height="4"/>
-            <text class="t" x="180" y="203" text-anchor="middle">Diagnóstico de fallas</text>
+            <rect class="dr" style="--i:0" pathLength="1" x="24" y="62" width="84" height="84" rx="22"/>
+            <rect class="dim dr" style="--i:1" pathLength="1" x="40" y="78" width="52" height="52" rx="14"/>
+            <text class="t" x="66" y="107" text-anchor="middle">CPU</text>
+            <g clip-path="url(#chipclip)"><g class="c-scan"><rect x="24" y="62" width="84" height="32" fill="url(#gscan)" stroke="none"/><path class="acc" d="M24 94H108"/></g></g>
+            <!-- anillos de medición -->
+            <g transform="translate(176 104)"><circle class="track" r="25"/><circle class="g" r="25" pathLength="100" style="--a:34;--b:64" transform="rotate(-90)"/><text class="t" y="3" text-anchor="middle">CPU</text></g>
+            <g transform="translate(246 104)"><circle class="track" r="25"/><circle class="g" r="25" pathLength="100" style="--a:22;--b:48;animation-duration:4.1s" transform="rotate(-90)"/><text class="t" y="3" text-anchor="middle">MEM</text></g>
+            <g transform="translate(316 104)"><circle class="track" r="25"/><circle class="g hot" r="25" pathLength="100" style="--a:58;--b:90;animation-duration:5s" transform="rotate(-90)"/><text class="t r" y="3" text-anchor="middle">DSK</text></g>
+            <!-- traza de diagnóstico -->
+            <path class="dim" pathLength="200" d="M136 172q9 -14 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+            <path class="acc c-trace" pathLength="200" d="M136 172q9 -14 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+            <text class="t" x="180" y="205" text-anchor="middle">Diagnóstico de fallas</text>
           </svg>
         </div>
       </div>

@@ -92,32 +92,30 @@
           </div>
         </div>
 
-        <div class="cap__art corners svc-hero__art in" data-vt="videovigilancia" aria-hidden="true">
+        <div class="cap__art svc-hero__art in" data-vt="videovigilancia" aria-hidden="true">
           <svg class="art" viewBox="0 0 360 210" focusable="false">
-            <path class="dim" d="M14 22H72"/>
-            <path class="dim" d="M44 22V32"/>
-            <g transform="translate(46 44) rotate(16)">
-              <rect class="dr" style="--i:0" pathLength="1" x="-18" y="-9" width="36" height="18"/>
-              <rect class="dr" style="--i:1" pathLength="1" x="18" y="-6" width="7" height="12"/>
-              <circle class="fa" cx="-10" cy="0" r="2"/>
+            <defs><clipPath id="coneclip"><path d="M60 58L321.3 39.7A262 262 0 0 1 291.3 181Z"/></clipPath></defs>
+            <circle class="fa rec" cx="90" cy="19" r="3"/>
+            <text class="t r" x="98" y="22">REC</text>
+            <text class="t" x="346" y="22" text-anchor="end">CAM 01</text>
+            <!-- cámara domo -->
+            <path class="dim" d="M30 16H54M42 16V38"/>
+            <path class="dr" style="--i:0" pathLength="1" d="M22 58A20 20 0 0 1 62 58Z"/>
+            <circle class="dr" style="--i:1" pathLength="1" cx="42" cy="52" r="6"/>
+            <circle class="fa" cx="42" cy="52" r="2.3"/>
+            <!-- campo de visión con pulso de sonar -->
+            <path class="cone" d="M60 58L321.3 39.7A262 262 0 0 1 291.3 181Z"/>
+            <path class="dim dash" d="M139.8 52.4A80 80 0 0 1 130.6 95.6M199.7 48.2A140 140 0 0 1 183.6 123.7M259.5 44A200 200 0 0 1 236.6 151.9"/>
+            <g clip-path="url(#coneclip)"><circle class="c-sonar" cx="60" cy="58" r="262"/></g>
+            <!-- persona detectada -->
+            <g class="c-walk">
+              <ellipse class="dim" cx="206" cy="160" rx="16" ry="3.5"/>
+              <circle class="dr" style="--i:2" pathLength="1" cx="206" cy="112" r="6"/>
+              <rect class="dr" style="--i:2" pathLength="1" x="199" y="121" width="14" height="32" rx="7"/>
+              <circle class="acc c-ring" cx="206" cy="132" r="27"/>
+              <text class="t r" x="206" y="96" text-anchor="middle">MOV</text>
             </g>
-            <!-- campo de visión -->
-            <path class="cone" d="M70 50L330 64V182Z"/>
-            <!-- encuadre -->
-            <path class="dr" style="--i:2" pathLength="1" d="M172 48V30H190M312 30H330V48M330 164V182H312M190 182H172V164"/>
-            <path class="dim" d="M172 156H330"/>
-            <rect class="dim" x="296" y="92" width="22" height="64"/>
-            <!-- sujeto detectado -->
-            <g class="subj">
-              <circle class="dim" cx="206" cy="112" r="6"/>
-              <path class="dim" d="M200 122h12v30h-12z"/>
-              <path class="acc" d="M192 100V90h9M211 90h9v10M220 154v8h-9M201 162h-9v-8"/>
-              <text class="t r" x="192" y="84">MOV</text>
-            </g>
-            <circle class="fa rec" cx="184" cy="42" r="3"/>
-            <text class="t r" x="192" y="45">REC</text>
-            <text class="t" x="322" y="45" text-anchor="end">CAM 01</text>
-            <text class="t" x="180" y="203" text-anchor="middle">Campo de visión</text>
+            <text class="t" x="180" y="205" text-anchor="middle">Campo de visión</text>
           </svg>
         </div>
       </div>

@@ -92,30 +92,29 @@
           </div>
         </div>
 
-        <div class="cap__art corners svc-hero__art in" data-vt="ciberseguridad" aria-hidden="true">
+        <div class="cap__art svc-hero__art in" data-vt="ciberseguridad" aria-hidden="true">
           <svg class="art" viewBox="0 0 360 210" focusable="false">
-            <text class="t" x="14" y="46">Entrada</text>
-            <path class="dim dash" d="M14 74H170M14 105H170M14 136H170M190 105H256"/>
-            <!-- muro con compuerta -->
-            <rect class="wall dr" style="--i:0" pathLength="1" x="172" y="28" width="14" height="28"/>
-            <rect class="wall w-hit dr" style="--i:1;animation-delay:-.2s" pathLength="1" x="172" y="60" width="14" height="28"/>
-            <rect class="wall w-hit dr" style="--i:2;animation-delay:-2.9s" pathLength="1" x="172" y="122" width="14" height="28"/>
-            <rect class="wall dr" style="--i:3" pathLength="1" x="172" y="154" width="14" height="28"/>
-            <path class="acc" d="M168 92h22M168 118h22"/>
-            <text class="t r" x="14" y="68">Denegar</text>
-            <text class="t" x="14" y="99">Permitir</text>
-            <text class="t r" x="14" y="130">Denegar</text>
-            <!-- paquetes -->
-            <rect class="pk pk--block" style="animation-delay:-.2s" x="20" y="70" width="8" height="8"/>
-            <rect class="pk pk--pass" x="20" y="101" width="8" height="8"/>
-            <rect class="pk pk--block" style="animation-delay:-2.9s" x="20" y="132" width="8" height="8"/>
-            <!-- equipo protegido -->
-            <rect class="dr" style="--i:4" pathLength="1" x="258" y="76" width="84" height="58"/>
-            <rect class="dr" style="--i:5" pathLength="1" x="288" y="100" width="24" height="18"/>
-            <path class="dr" style="--i:5" pathLength="1" d="M293 100v-6a7 7 0 0 1 14 0v6"/>
-            <circle class="fa" cx="300" cy="109" r="2.2"/>
-            <text class="t" x="300" y="152" text-anchor="middle">Equipo protegido</text>
-            <text class="t" x="180" y="203" text-anchor="middle">Firewall · Reglas de acceso</text>
+            <defs><filter id="glow-ciber" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <text class="t" x="14" y="30">Entrada</text>
+            <circle class="dim dash c-spin" cx="262" cy="110" r="70"/>
+            <path class="dim dash" d="M14 66C80 66 130 74 170 80S206 84 220 86"/>
+            <path class="dim dash" d="M14 106C70 118 130 94 180 106S212 108 222 108"/>
+            <path class="dim dash" d="M14 148C80 148 130 140 170 134S206 130 222 128"/>
+            <!-- escudo con candado -->
+            <path class="c-shield dr" style="--i:0" pathLength="1" d="M262 56C278 64 294 66 304 66V106C304 134 286 152 262 164C238 152 220 134 220 106V66C230 66 246 64 262 56Z"/>
+            <rect class="dr" style="--i:1" pathLength="1" x="250" y="99" width="24" height="19" rx="5"/>
+            <path class="dr" style="--i:1" pathLength="1" d="M255 99V94a7 7 0 0 1 14 0V99"/>
+            <circle class="fa c-lock" cx="262" cy="108.5" r="2.4"/>
+            <text class="t r" x="14" y="57">Denegar</text>
+            <text class="t" x="14" y="97">Permitir</text>
+            <text class="t r" x="14" y="139">Denegar</text>
+            <circle class="acc c-ripple" cx="219" cy="86" r="5"/>
+            <circle class="acc c-ripple" style="animation-delay:-2.6s" cx="223" cy="128" r="5"/>
+            <!-- amenazas que rebotan y tráfico permitido -->
+            <circle class="pkt red" r="3.2" filter="url(#glow-ciber)"><animateMotion dur="5.2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;.8;1" keyTimes="0;.6;1" path="M14 66C80 66 130 74 170 80S206 84 219 86C206 70 194 54 186 40"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.85;1" dur="5.2s" repeatCount="indefinite"/></circle>
+            <circle class="pkt red" r="3.2" filter="url(#glow-ciber)"><animateMotion dur="5.2s" begin="-2.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;.8;1" keyTimes="0;.6;1" path="M14 148C80 148 130 140 170 134S206 130 222 128C208 142 196 158 188 172"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.85;1" dur="5.2s" begin="-2.6s" repeatCount="indefinite"/></circle>
+            <circle class="pkt" r="3.2" filter="url(#glow-ciber)"><animateMotion dur="5.2s" repeatCount="indefinite" path="M14 106C70 118 130 94 180 106S212 108 224 108L258 108"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="5.2s" repeatCount="indefinite"/></circle>
+            <text class="t" x="180" y="205" text-anchor="middle">Firewall · Reglas de acceso</text>
           </svg>
         </div>
       </div>

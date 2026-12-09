@@ -306,12 +306,17 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 .cap:nth-child(even) { padding-right: 0; }
 .cap:nth-child(-n+2) { border-bottom: 1px solid var(--linea); }
 
-.cap__art {
+.cap__art {               /* panel redondeado de la ilustración */
   position: relative; aspect-ratio: 360 / 210; margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-  background-color: rgba(237, 235, 232, .02);
-  --ct: rgba(237, 235, 232, .3);
+  border: 1px solid rgba(237, 235, 232, .1); border-radius: 22px;
+  background: radial-gradient(ellipse 80% 70% at 50% 0%, rgba(237, 235, 232, .06), transparent 72%), rgba(237, 235, 232, .018);
   overflow: hidden;
-  transition: --ct .35s, --cl .5s var(--ease), background-color .35s, transform .2s;
+  transition: border-color .35s, box-shadow .5s var(--ease), transform .2s;
+}
+.cap__art::before {       /* resplandor rojo que se enciende al pasar el cursor */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% 0%, rgba(238, 27, 36, .1), transparent 72%);
+  transition: opacity .5s var(--ease);
 }
 .cap__art .art { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .7s var(--ease); }
 .cap__art::after {        /* destello que cruza el panel al pasar el cursor */
@@ -348,9 +353,10 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 .cap__more::before { content: ""; width: 1.5rem; height: 1px; background: var(--rojo); transition: width .5s var(--ease); }
 .cap__more i { font-style: normal; color: var(--rojo-txt); transition: transform .35s var(--ease); }
 
-/* Al pasar el cursor (o al llegar con el teclado): el visor se abre en rojo, cruza un
+/* Al pasar el cursor (o al llegar con el teclado): el borde se enciende en rojo, cruza un
    destello, la ilustración se acerca y la flecha avanza */
-.cap:is(:hover, :has(.cap__link:focus-visible)) .cap__art { --ct: var(--rojo); --cl: 24px; background-color: rgba(237, 235, 232, .04); }
+.cap:is(:hover, :has(.cap__link:focus-visible)) .cap__art { border-color: rgba(238, 27, 36, .5); box-shadow: 0 0 0 1px rgba(238, 27, 36, .14), 0 26px 60px -30px rgba(238, 27, 36, .65); }
+.cap:is(:hover, :has(.cap__link:focus-visible)) .cap__art::before { opacity: 1; }
 .cap:is(:hover, :has(.cap__link:focus-visible)) .cap__art::after { transform: translateX(101%); transition: transform 1.1s var(--ease); }
 .cap:is(:hover, :has(.cap__link:focus-visible)) .cap__art .art { transform: scale(1.035); }
 .cap:is(:hover, :has(.cap__link:focus-visible)) .cap__n { transform: translateY(-4px); text-shadow: 0 0 22px rgba(238, 27, 36, .5); }
@@ -361,10 +367,10 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 .cap:is(:hover, :has(.cap__link:focus-visible)) .cap__more i { transform: translateX(6px); }
 .cap:active .cap__art { transform: scale(.985); }
 
-/* Ilustraciones de capacidades */
+/* Ilustraciones de capacidades (curvas y trazo redondeado) */
 .art {
-  fill: none; stroke: rgba(237, 235, 232, .62); stroke-width: 1;
-  stroke-linecap: square; stroke-linejoin: miter; overflow: visible;
+  fill: none; stroke: rgba(237, 235, 232, .62); stroke-width: 1.15;
+  stroke-linecap: round; stroke-linejoin: round; overflow: visible;
 }
 .art .dim { stroke: rgba(237, 235, 232, .22); }
 .art .dash { stroke-dasharray: 2 5; }
@@ -374,43 +380,46 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 .art .t { font-family: var(--f-mono); font-size: 8.5px; letter-spacing: .14em; fill: var(--tenue); stroke: none; text-transform: uppercase; }
 .art .t.r { fill: var(--rojo-txt); }
 .art .flow { stroke: var(--rojo); stroke-dasharray: 2 6; animation: flow 1.4s linear infinite; }
+.art .pkt { fill: #fff; stroke: none; }          /* paquetes que viajan por las curvas (SMIL) */
+.art .pkt.red { fill: var(--rojo); }
 
-/* Redes: ya animado con .flow */
+/* Redes: ondas de Wi-Fi */
+.art .wifi path { stroke: rgba(237, 235, 232, .5); animation: wifi 2.6s ease-in-out infinite; }
+.art .wifi.w2 path { animation-delay: .4s; }
+@keyframes wifi { 0%, 100% { opacity: .18; stroke: rgba(237, 235, 232, .5); } 38% { opacity: 1; stroke: #ee1b24; } 70% { opacity: .18; } }
 
-/* Ciberseguridad */
-.art .wall { stroke: rgba(237, 235, 232, .7); fill: rgba(237, 235, 232, .04); }
-.art .w-hit { animation: hit 5.2s linear infinite; }
-.art .pk { fill: rgba(237, 235, 232, .9); stroke: none; }
-.art .pk--block { fill: var(--rojo); transform: translateX(142px); animation: block 5.2s linear infinite; }
-.art .pk--pass  { transform: translateX(70px);  animation: pass 5.2s linear infinite; }
-@keyframes pass {
-  0%   { transform: translateX(0);     opacity: 0; }
-  6%   { opacity: 1; }
-  72%  { transform: translateX(228px); opacity: 1; }
-  80%, 100% { transform: translateX(228px); opacity: 0; }
+/* Ciberseguridad: escudo que recibe los golpes, anillo que gira y onda al rebotar */
+.art .c-spin { transform-origin: 262px 110px; animation: spin 48s linear infinite; }
+.art .c-shield { fill: rgba(237, 235, 232, .03); stroke: rgba(237, 235, 232, .7); animation: shieldhit 5.2s linear infinite; }
+@keyframes shieldhit {
+  0%, 8%, 24%, 58%, 80%, 100% { stroke: rgba(237, 235, 232, .7); fill: rgba(237, 235, 232, .03); }
+  10%, 60% { stroke: #ee1b24; fill: rgba(238, 27, 36, .16); }
 }
-@keyframes block {
-  0%   { transform: translateX(0);     opacity: 0; }
-  6%   { opacity: 1; }
-  52%, 62% { transform: translateX(142px); opacity: 1; }
-  74%, 100% { transform: translateX(142px); opacity: 0; }
-}
-@keyframes hit {
-  0%, 52%  { stroke: rgba(237, 235, 232, .7); fill: rgba(237, 235, 232, .04); }
-  58%      { stroke: #ee1b24; fill: rgba(238, 27, 36, .3); }
-  80%, 100% { stroke: rgba(237, 235, 232, .7); fill: rgba(237, 235, 232, .04); }
-}
+.art .c-ripple { fill: none; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ripple 5.2s ease-out infinite; }
+@keyframes ripple { 0%, 56% { opacity: 0; transform: scale(.4); } 60% { opacity: .9; transform: scale(.7); } 78%, 100% { opacity: 0; transform: scale(5); } }
+.art .c-lock { transform-box: fill-box; transform-origin: center; animation: lockpulse 5.2s ease-in-out infinite; }
+@keyframes lockpulse { 0%, 80%, 100% { transform: scale(1); } 90% { transform: scale(2.4); } }
 
-/* Cómputo */
-.art .scan { transform: translateY(34px); animation: scan 3.4s ease-in-out infinite alternate; }
-@keyframes scan { from { transform: translateY(0); } to { transform: translateY(68px); } }
-.art .bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(var(--w)); animation: meter 3s ease-in-out infinite alternate; }
-@keyframes meter { from { transform: scaleX(calc(var(--w) * .5)); } to { transform: scaleX(var(--w)); } }
+/* Cómputo: barrido del chip, anillos de medición y traza */
+.art .c-scan { animation: scan 3.4s ease-in-out infinite alternate; }
+@keyframes scan { from { transform: translateY(0); } to { transform: translateY(54px); } }
+.art .track { stroke: rgba(237, 235, 232, .12); stroke-width: 5; }
+.art .g { stroke: rgba(237, 235, 232, .85); stroke-width: 5; stroke-dasharray: var(--a) 100; animation: gauge 3.2s ease-in-out infinite alternate; }
+.art .g.hot { stroke: var(--rojo); }
+@keyframes gauge { from { stroke-dasharray: var(--a) 100; } to { stroke-dasharray: var(--b) 100; } }
+.art .c-trace { stroke-dasharray: 26 174; animation: trace 2.8s linear infinite; }
+@keyframes trace { to { stroke-dashoffset: -200; } }
 
-/* Videovigilancia */
+/* Videovigilancia: cono con pulso de sonar y persona seguida por el anillo */
 .art .cone { fill: rgba(238, 27, 36, .07); stroke: rgba(237, 235, 232, .22); stroke-dasharray: 3 5; }
-.art .subj { transform: translateX(34px); animation: walk 6.5s ease-in-out infinite alternate; }
-@keyframes walk { from { transform: translateX(0); } to { transform: translateX(72px); } }
+.art .c-sonar {
+  fill: none; stroke: var(--rojo); vector-effect: non-scaling-stroke;
+  transform-origin: 60px 58px; transform: scale(.04); opacity: 0; animation: sonar 3.8s ease-out infinite;
+}
+@keyframes sonar { from { transform: scale(.04); opacity: .85; } to { transform: scale(1); opacity: 0; } }
+.art .c-walk { animation: walk 7s ease-in-out infinite alternate; }
+@keyframes walk { from { transform: translateX(0); } to { transform: translateX(74px); } }
+.art .c-ring { transform-origin: 206px 132px; stroke-dasharray: 3 5; animation: spin 9s linear infinite; }
 .art .rec { animation: blink 1.6s steps(1) infinite; }
 @keyframes blink { 50% { opacity: .15; } }
 
@@ -767,7 +776,8 @@ button.cta { width: 100%; border: 0; text-align: left; cursor: pointer; padding:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
-  .band__track, .sc-flow path, .art .flow, .art .pk, .art .w-hit, .art .scan, .art .bar, .art .subj, .art .rec { animation: none !important; }
+  .band__track, .sc-flow path, .art * { animation: none !important; }
+  .art .pkt { display: none; }       /* los paquetes van por SMIL: se ocultan en vez de congelarse */
   /* Banda quieta: centrada, con margen y que baje de renglón en vez de cortarse */
   .band__track { display: block; width: auto; }
   .band__group { flex-wrap: wrap; justify-content: center; gap: .5rem clamp(1rem, 2vw, 2rem); padding: clamp(1.1rem, 2.4vw, 1.75rem) var(--gutter); }

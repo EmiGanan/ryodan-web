@@ -191,35 +191,39 @@
 
           <!-- 01 · Redes -->
           <article class="cap reveal">
-            <div class="cap__art corners" data-vt="redes" aria-hidden="true">
+            <div class="cap__art" data-vt="redes" aria-hidden="true">
               <svg class="art" viewBox="0 0 360 210" focusable="false">
-                <text class="t" x="180" y="15" text-anchor="middle">Internet</text>
-                <path class="dim" d="M180 20V32"/>
-                <rect class="dr" style="--i:0" pathLength="1" x="150" y="32" width="60" height="24"/>
-                <circle class="fa" cx="162" cy="44" r="2.5"/>
-                <path class="dim" d="M174 44h26"/>
-                <path class="dr" style="--i:1" pathLength="1" d="M180 56V92"/>
-                <path class="flow" d="M180 56V92"/>
-                <rect class="dr" style="--i:2" pathLength="1" x="124" y="92" width="112" height="24"/>
-                <g class="fh"><rect x="134" y="101" width="8" height="7"/><rect x="148" y="101" width="8" height="7"/><rect x="162" y="101" width="8" height="7"/><rect x="176" y="101" width="8" height="7"/><rect x="190" y="101" width="8" height="7"/><rect class="fa" x="204" y="101" width="8" height="7"/><rect x="218" y="101" width="8" height="7"/></g>
-                <path class="dr" style="--i:3" pathLength="1" d="M152 116V138H60V160"/>
-                <path class="dr" style="--i:3" pathLength="1" d="M180 116V160"/>
-                <path class="dr" style="--i:3" pathLength="1" d="M208 116V138H300V160"/>
-                <path class="flow" d="M152 116V138H60V160"/>
-                <path class="flow" style="animation-delay:-.5s" d="M180 116V160"/>
-                <path class="flow" style="animation-delay:-1s" d="M208 116V138H300V160"/>
-                <!-- punto de acceso -->
-                <rect class="dr" style="--i:4" pathLength="1" x="44" y="160" width="32" height="10"/>
-                <path class="dim" d="M82 158q6 4 0 9M87 154q10 8 0 17M38 158q-6 4 0 9M33 154q-10 8 0 17"/>
-                <!-- equipo -->
-                <rect class="dr" style="--i:4" pathLength="1" x="164" y="160" width="32" height="20"/>
-                <path class="dim" d="M180 180v7M171 187h18"/>
-                <!-- portátil -->
-                <rect class="dr" style="--i:4" pathLength="1" x="286" y="160" width="28" height="18"/>
-                <path class="dim" d="M278 182h44"/>
-                <text class="t" x="60" y="203" text-anchor="middle">Wi-Fi</text>
-                <text class="t" x="180" y="203" text-anchor="middle">Equipo</text>
-                <text class="t" x="300" y="203" text-anchor="middle">Portátil</text>
+                <defs><filter id="glow-redes" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                <circle class="dr" style="--i:0" pathLength="1" cx="180" cy="32" r="15"/>
+                <ellipse class="dim" cx="180" cy="32" rx="6.5" ry="15"/>
+                <path class="dim" d="M165 32H195"/>
+                <text class="t" x="202" y="35">Internet</text>
+                <path class="dim dr" style="--i:1" pathLength="1" d="M180 47V74"/>
+                <rect class="dr" style="--i:1" pathLength="1" x="124" y="74" width="112" height="28" rx="12"/>
+                <g class="fh"><circle cx="145" cy="88" r="2.6"/><circle cx="159" cy="88" r="2.6"/><circle cx="173" cy="88" r="2.6"/><circle cx="187" cy="88" r="2.6"/><circle cx="201" cy="88" r="2.6"/><circle class="fa" cx="215" cy="88" r="2.6"/></g>
+                <!-- enlaces en S -->
+                <path class="dim dr" style="--i:2" pathLength="1" d="M150 102C150 136 60 128 60 162"/>
+                <path class="dim dr" style="--i:2" pathLength="1" d="M180 102C176 124 184 136 180 156"/>
+                <path class="dim dr" style="--i:2" pathLength="1" d="M210 102C210 136 300 128 300 156"/>
+                <path class="flow" d="M150 102C150 136 60 128 60 162"/>
+                <path class="flow" style="animation-delay:-.5s" d="M180 102C176 124 184 136 180 156"/>
+                <path class="flow" style="animation-delay:-1s" d="M210 102C210 136 300 128 300 156"/>
+                <circle class="pkt" r="3" filter="url(#glow-redes)"><animateMotion dur="3.4s" repeatCount="indefinite" path="M150 102C150 136 60 128 60 162"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" repeatCount="indefinite"/></circle>
+                <circle class="pkt" r="3" filter="url(#glow-redes)"><animateMotion dur="2.6s" begin="-1.2s" repeatCount="indefinite" path="M180 102C176 124 184 136 180 156"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.6s" begin="-1.2s" repeatCount="indefinite"/></circle>
+                <circle class="pkt" r="3" filter="url(#glow-redes)"><animateMotion dur="3.8s" begin="-2s" repeatCount="indefinite" path="M210 102C210 136 300 128 300 156"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.8s" begin="-2s" repeatCount="indefinite"/></circle>
+                <!-- punto de acceso con ondas -->
+                <circle class="dr" style="--i:3" pathLength="1" cx="60" cy="172" r="10"/>
+                <circle class="fa" cx="60" cy="172" r="2.6"/>
+                <g class="wifi"><path d="M43.2 157.9A22 22 0 0 0 43.2 186.1M76.8 157.9A22 22 0 0 1 76.8 186.1"/></g>
+                <g class="wifi w2"><path d="M36.3 152.1A31 31 0 0 0 36.3 191.9M83.7 152.1A31 31 0 0 1 83.7 191.9"/></g>
+                <!-- equipo y portátil -->
+                <rect class="dr" style="--i:3" pathLength="1" x="162" y="156" width="36" height="24" rx="6"/>
+                <path class="dim" d="M180 180V188M170 189Q180 186 190 189"/>
+                <rect class="dr" style="--i:3" pathLength="1" x="286" y="156" width="28" height="18" rx="5"/>
+                <path class="dim" d="M278 181Q300 187 322 181"/>
+                <text class="t" x="60" y="205" text-anchor="middle">Wi-Fi</text>
+                <text class="t" x="180" y="205" text-anchor="middle">Equipo</text>
+                <text class="t" x="300" y="205" text-anchor="middle">Portátil</text>
               </svg>
             </div>
             <div class="cap__top"><span class="cap__n">01</span><span class="mono code">[RYD-01]</span></div>
@@ -235,30 +239,29 @@
 
           <!-- 02 · Ciberseguridad -->
           <article class="cap reveal">
-            <div class="cap__art corners" data-vt="ciberseguridad" aria-hidden="true">
+            <div class="cap__art" data-vt="ciberseguridad" aria-hidden="true">
               <svg class="art" viewBox="0 0 360 210" focusable="false">
-                <text class="t" x="14" y="46">Entrada</text>
-                <path class="dim dash" d="M14 74H170M14 105H170M14 136H170M190 105H256"/>
-                <!-- muro con compuerta -->
-                <rect class="wall dr" style="--i:0" pathLength="1" x="172" y="28" width="14" height="28"/>
-                <rect class="wall w-hit dr" style="--i:1;animation-delay:-.2s" pathLength="1" x="172" y="60" width="14" height="28"/>
-                <rect class="wall w-hit dr" style="--i:2;animation-delay:-2.9s" pathLength="1" x="172" y="122" width="14" height="28"/>
-                <rect class="wall dr" style="--i:3" pathLength="1" x="172" y="154" width="14" height="28"/>
-                <path class="acc" d="M168 92h22M168 118h22"/>
-                <text class="t r" x="14" y="68">Denegar</text>
-                <text class="t" x="14" y="99">Permitir</text>
-                <text class="t r" x="14" y="130">Denegar</text>
-                <!-- paquetes -->
-                <rect class="pk pk--block" style="animation-delay:-.2s" x="20" y="70" width="8" height="8"/>
-                <rect class="pk pk--pass" x="20" y="101" width="8" height="8"/>
-                <rect class="pk pk--block" style="animation-delay:-2.9s" x="20" y="132" width="8" height="8"/>
-                <!-- equipo protegido -->
-                <rect class="dr" style="--i:4" pathLength="1" x="258" y="76" width="84" height="58"/>
-                <rect class="dr" style="--i:5" pathLength="1" x="288" y="100" width="24" height="18"/>
-                <path class="dr" style="--i:5" pathLength="1" d="M293 100v-6a7 7 0 0 1 14 0v6"/>
-                <circle class="fa" cx="300" cy="109" r="2.2"/>
-                <text class="t" x="300" y="152" text-anchor="middle">Equipo protegido</text>
-                <text class="t" x="180" y="203" text-anchor="middle">Firewall · Reglas de acceso</text>
+                <defs><filter id="glow-ciber" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                <text class="t" x="14" y="30">Entrada</text>
+                <circle class="dim dash c-spin" cx="262" cy="110" r="70"/>
+                <path class="dim dash" d="M14 66C80 66 130 74 170 80S206 84 220 86"/>
+                <path class="dim dash" d="M14 106C70 118 130 94 180 106S212 108 222 108"/>
+                <path class="dim dash" d="M14 148C80 148 130 140 170 134S206 130 222 128"/>
+                <!-- escudo con candado -->
+                <path class="c-shield dr" style="--i:0" pathLength="1" d="M262 56C278 64 294 66 304 66V106C304 134 286 152 262 164C238 152 220 134 220 106V66C230 66 246 64 262 56Z"/>
+                <rect class="dr" style="--i:1" pathLength="1" x="250" y="99" width="24" height="19" rx="5"/>
+                <path class="dr" style="--i:1" pathLength="1" d="M255 99V94a7 7 0 0 1 14 0V99"/>
+                <circle class="fa c-lock" cx="262" cy="108.5" r="2.4"/>
+                <text class="t r" x="14" y="57">Denegar</text>
+                <text class="t" x="14" y="97">Permitir</text>
+                <text class="t r" x="14" y="139">Denegar</text>
+                <circle class="acc c-ripple" cx="219" cy="86" r="5"/>
+                <circle class="acc c-ripple" style="animation-delay:-2.6s" cx="223" cy="128" r="5"/>
+                <!-- amenazas que rebotan y tráfico permitido -->
+                <circle class="pkt red" r="3.2" filter="url(#glow-ciber)"><animateMotion dur="5.2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;.8;1" keyTimes="0;.6;1" path="M14 66C80 66 130 74 170 80S206 84 219 86C206 70 194 54 186 40"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.85;1" dur="5.2s" repeatCount="indefinite"/></circle>
+                <circle class="pkt red" r="3.2" filter="url(#glow-ciber)"><animateMotion dur="5.2s" begin="-2.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;.8;1" keyTimes="0;.6;1" path="M14 148C80 148 130 140 170 134S206 130 222 128C208 142 196 158 188 172"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.85;1" dur="5.2s" begin="-2.6s" repeatCount="indefinite"/></circle>
+                <circle class="pkt" r="3.2" filter="url(#glow-ciber)"><animateMotion dur="5.2s" repeatCount="indefinite" path="M14 106C70 118 130 94 180 106S212 108 224 108L258 108"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="5.2s" repeatCount="indefinite"/></circle>
+                <text class="t" x="180" y="205" text-anchor="middle">Firewall · Reglas de acceso</text>
               </svg>
             </div>
             <div class="cap__top"><span class="cap__n">02</span><span class="mono code">[RYD-02]</span></div>
@@ -274,38 +277,29 @@
 
           <!-- 03 · Cómputo -->
           <article class="cap reveal">
-            <div class="cap__art corners" data-vt="computo" aria-hidden="true">
+            <div class="cap__art" data-vt="computo" aria-hidden="true">
               <svg class="art" viewBox="0 0 360 210" focusable="false">
                 <defs>
-                  <linearGradient id="gscan" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#ee1b24" stop-opacity="0"/>
-                    <stop offset="1" stop-color="#ee1b24" stop-opacity=".3"/>
-                  </linearGradient>
+                  <linearGradient id="gscan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee1b24" stop-opacity="0"/><stop offset="1" stop-color="#ee1b24" stop-opacity=".34"/></linearGradient>
+                  <clipPath id="chipclip"><rect x="24" y="62" width="84" height="84" rx="22"/></clipPath>
                 </defs>
-                <text class="t" x="16" y="40">Diagnóstico</text>
-                <!-- resultados -->
-                <g class="rows">
-                  <rect class="fh" x="16" y="62" width="7" height="7"/><path class="dim" d="M30 65.500H88"/>
-                  <rect class="fh" x="16" y="88" width="7" height="7"/><path class="dim" d="M30 91.500H76"/>
-                  <rect class="fa" x="16" y="114" width="7" height="7"/><path class="acc" d="M30 117.500H98"/>
-                </g>
-                <text class="t r" x="16" y="140">1 falla</text>
+                <text class="t" x="24" y="28">Diagnóstico</text>
+                <rect class="acc" x="24" y="36" width="72" height="17" rx="8.5"/>
+                <circle class="fa" cx="36" cy="44.5" r="2.8"/>
+                <text class="t r" x="45" y="47.5">1 falla</text>
                 <!-- chip -->
-                <path class="dim" d="M126 56v-9M142 56v-9M158 56v-9M174 56v-9M190 56v-9M206 56v-9M126 154v9M142 154v9M158 154v9M174 154v9M190 154v9M206 154v9M118 68h-9M118 84h-9M118 100h-9M118 116h-9M118 132h-9M118 148h-9M214 68h9M214 84h9M214 100h9M214 116h9M214 132h9M214 148h9" transform="translate(0 0)"/>
-                <rect class="dr" style="--i:0" pathLength="1" x="118" y="56" width="96" height="98"/>
-                <rect class="dr" style="--i:2" pathLength="1" x="136" y="74" width="60" height="62"/>
-                <path class="dim" d="M156 74v62M176 74v62M136 95h60M136 115h60"/>
-                <text class="t" x="166" y="108" text-anchor="middle">CPU</text>
-                <!-- barrido -->
-                <g class="scan"><rect x="118" y="56" width="96" height="30" fill="url(#gscan)" stroke="none"/><path class="acc" d="M118 86H214"/></g>
-                <!-- medidores -->
-                <text class="t" x="244" y="64">CPU</text>
-                <rect class="dim" x="244" y="68" width="100" height="4"/><rect class="bar fh" style="--w:.62;animation-duration:3.1s" x="244" y="68" width="100" height="4"/>
-                <text class="t" x="244" y="94">MEM</text>
-                <rect class="dim" x="244" y="98" width="100" height="4"/><rect class="bar fh" style="--w:.45;animation-duration:4.3s" x="244" y="98" width="100" height="4"/>
-                <text class="t r" x="244" y="124">DSK</text>
-                <rect class="dim" x="244" y="128" width="100" height="4"/><rect class="bar fa" style="--w:.88;animation-duration:5.2s" x="244" y="128" width="100" height="4"/>
-                <text class="t" x="180" y="203" text-anchor="middle">Diagnóstico de fallas</text>
+                <rect class="dr" style="--i:0" pathLength="1" x="24" y="62" width="84" height="84" rx="22"/>
+                <rect class="dim dr" style="--i:1" pathLength="1" x="40" y="78" width="52" height="52" rx="14"/>
+                <text class="t" x="66" y="107" text-anchor="middle">CPU</text>
+                <g clip-path="url(#chipclip)"><g class="c-scan"><rect x="24" y="62" width="84" height="32" fill="url(#gscan)" stroke="none"/><path class="acc" d="M24 94H108"/></g></g>
+                <!-- anillos de medición -->
+                <g transform="translate(176 104)"><circle class="track" r="25"/><circle class="g" r="25" pathLength="100" style="--a:34;--b:64" transform="rotate(-90)"/><text class="t" y="3" text-anchor="middle">CPU</text></g>
+                <g transform="translate(246 104)"><circle class="track" r="25"/><circle class="g" r="25" pathLength="100" style="--a:22;--b:48;animation-duration:4.1s" transform="rotate(-90)"/><text class="t" y="3" text-anchor="middle">MEM</text></g>
+                <g transform="translate(316 104)"><circle class="track" r="25"/><circle class="g hot" r="25" pathLength="100" style="--a:58;--b:90;animation-duration:5s" transform="rotate(-90)"/><text class="t r" y="3" text-anchor="middle">DSK</text></g>
+                <!-- traza de diagnóstico -->
+                <path class="dim" pathLength="200" d="M136 172q9 -14 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+                <path class="acc c-trace" pathLength="200" d="M136 172q9 -14 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+                <text class="t" x="180" y="205" text-anchor="middle">Diagnóstico de fallas</text>
               </svg>
             </div>
             <div class="cap__top"><span class="cap__n">03</span><span class="mono code">[RYD-03]</span></div>
@@ -321,32 +315,30 @@
 
           <!-- 04 · Videovigilancia -->
           <article class="cap reveal">
-            <div class="cap__art corners" data-vt="videovigilancia" aria-hidden="true">
+            <div class="cap__art" data-vt="videovigilancia" aria-hidden="true">
               <svg class="art" viewBox="0 0 360 210" focusable="false">
-                <path class="dim" d="M14 22H72"/>
-                <path class="dim" d="M44 22V32"/>
-                <g transform="translate(46 44) rotate(16)">
-                  <rect class="dr" style="--i:0" pathLength="1" x="-18" y="-9" width="36" height="18"/>
-                  <rect class="dr" style="--i:1" pathLength="1" x="18" y="-6" width="7" height="12"/>
-                  <circle class="fa" cx="-10" cy="0" r="2"/>
+                <defs><clipPath id="coneclip"><path d="M60 58L321.3 39.7A262 262 0 0 1 291.3 181Z"/></clipPath></defs>
+                <circle class="fa rec" cx="90" cy="19" r="3"/>
+                <text class="t r" x="98" y="22">REC</text>
+                <text class="t" x="346" y="22" text-anchor="end">CAM 01</text>
+                <!-- cámara domo -->
+                <path class="dim" d="M30 16H54M42 16V38"/>
+                <path class="dr" style="--i:0" pathLength="1" d="M22 58A20 20 0 0 1 62 58Z"/>
+                <circle class="dr" style="--i:1" pathLength="1" cx="42" cy="52" r="6"/>
+                <circle class="fa" cx="42" cy="52" r="2.3"/>
+                <!-- campo de visión con pulso de sonar -->
+                <path class="cone" d="M60 58L321.3 39.7A262 262 0 0 1 291.3 181Z"/>
+                <path class="dim dash" d="M139.8 52.4A80 80 0 0 1 130.6 95.6M199.7 48.2A140 140 0 0 1 183.6 123.7M259.5 44A200 200 0 0 1 236.6 151.9"/>
+                <g clip-path="url(#coneclip)"><circle class="c-sonar" cx="60" cy="58" r="262"/></g>
+                <!-- persona detectada -->
+                <g class="c-walk">
+                  <ellipse class="dim" cx="206" cy="160" rx="16" ry="3.5"/>
+                  <circle class="dr" style="--i:2" pathLength="1" cx="206" cy="112" r="6"/>
+                  <rect class="dr" style="--i:2" pathLength="1" x="199" y="121" width="14" height="32" rx="7"/>
+                  <circle class="acc c-ring" cx="206" cy="132" r="27"/>
+                  <text class="t r" x="206" y="96" text-anchor="middle">MOV</text>
                 </g>
-                <!-- campo de visión -->
-                <path class="cone" d="M70 50L330 64V182Z"/>
-                <!-- encuadre -->
-                <path class="dr" style="--i:2" pathLength="1" d="M172 48V30H190M312 30H330V48M330 164V182H312M190 182H172V164"/>
-                <path class="dim" d="M172 156H330"/>
-                <rect class="dim" x="296" y="92" width="22" height="64"/>
-                <!-- sujeto detectado -->
-                <g class="subj">
-                  <circle class="dim" cx="206" cy="112" r="6"/>
-                  <path class="dim" d="M200 122h12v30h-12z"/>
-                  <path class="acc" d="M192 100V90h9M211 90h9v10M220 154v8h-9M201 162h-9v-8"/>
-                  <text class="t r" x="192" y="84">MOV</text>
-                </g>
-                <circle class="fa rec" cx="184" cy="42" r="3"/>
-                <text class="t r" x="192" y="45">REC</text>
-                <text class="t" x="322" y="45" text-anchor="end">CAM 01</text>
-                <text class="t" x="180" y="203" text-anchor="middle">Campo de visión</text>
+                <text class="t" x="180" y="205" text-anchor="middle">Campo de visión</text>
               </svg>
             </div>
             <div class="cap__top"><span class="cap__n">04</span><span class="mono code">[RYD-04]</span></div>

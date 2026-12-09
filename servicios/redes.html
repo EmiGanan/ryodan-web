@@ -92,35 +92,39 @@
           </div>
         </div>
 
-        <div class="cap__art corners svc-hero__art in" data-vt="redes" aria-hidden="true">
+        <div class="cap__art svc-hero__art in" data-vt="redes" aria-hidden="true">
           <svg class="art" viewBox="0 0 360 210" focusable="false">
-            <text class="t" x="180" y="15" text-anchor="middle">Internet</text>
-            <path class="dim" d="M180 20V32"/>
-            <rect class="dr" style="--i:0" pathLength="1" x="150" y="32" width="60" height="24"/>
-            <circle class="fa" cx="162" cy="44" r="2.5"/>
-            <path class="dim" d="M174 44h26"/>
-            <path class="dr" style="--i:1" pathLength="1" d="M180 56V92"/>
-            <path class="flow" d="M180 56V92"/>
-            <rect class="dr" style="--i:2" pathLength="1" x="124" y="92" width="112" height="24"/>
-            <g class="fh"><rect x="134" y="101" width="8" height="7"/><rect x="148" y="101" width="8" height="7"/><rect x="162" y="101" width="8" height="7"/><rect x="176" y="101" width="8" height="7"/><rect x="190" y="101" width="8" height="7"/><rect class="fa" x="204" y="101" width="8" height="7"/><rect x="218" y="101" width="8" height="7"/></g>
-            <path class="dr" style="--i:3" pathLength="1" d="M152 116V138H60V160"/>
-            <path class="dr" style="--i:3" pathLength="1" d="M180 116V160"/>
-            <path class="dr" style="--i:3" pathLength="1" d="M208 116V138H300V160"/>
-            <path class="flow" d="M152 116V138H60V160"/>
-            <path class="flow" style="animation-delay:-.5s" d="M180 116V160"/>
-            <path class="flow" style="animation-delay:-1s" d="M208 116V138H300V160"/>
-            <!-- punto de acceso -->
-            <rect class="dr" style="--i:4" pathLength="1" x="44" y="160" width="32" height="10"/>
-            <path class="dim" d="M82 158q6 4 0 9M87 154q10 8 0 17M38 158q-6 4 0 9M33 154q-10 8 0 17"/>
-            <!-- equipo -->
-            <rect class="dr" style="--i:4" pathLength="1" x="164" y="160" width="32" height="20"/>
-            <path class="dim" d="M180 180v7M171 187h18"/>
-            <!-- portátil -->
-            <rect class="dr" style="--i:4" pathLength="1" x="286" y="160" width="28" height="18"/>
-            <path class="dim" d="M278 182h44"/>
-            <text class="t" x="60" y="203" text-anchor="middle">Wi-Fi</text>
-            <text class="t" x="180" y="203" text-anchor="middle">Equipo</text>
-            <text class="t" x="300" y="203" text-anchor="middle">Portátil</text>
+            <defs><filter id="glow-redes" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <circle class="dr" style="--i:0" pathLength="1" cx="180" cy="32" r="15"/>
+            <ellipse class="dim" cx="180" cy="32" rx="6.5" ry="15"/>
+            <path class="dim" d="M165 32H195"/>
+            <text class="t" x="202" y="35">Internet</text>
+            <path class="dim dr" style="--i:1" pathLength="1" d="M180 47V74"/>
+            <rect class="dr" style="--i:1" pathLength="1" x="124" y="74" width="112" height="28" rx="12"/>
+            <g class="fh"><circle cx="145" cy="88" r="2.6"/><circle cx="159" cy="88" r="2.6"/><circle cx="173" cy="88" r="2.6"/><circle cx="187" cy="88" r="2.6"/><circle cx="201" cy="88" r="2.6"/><circle class="fa" cx="215" cy="88" r="2.6"/></g>
+            <!-- enlaces en S -->
+            <path class="dim dr" style="--i:2" pathLength="1" d="M150 102C150 136 60 128 60 162"/>
+            <path class="dim dr" style="--i:2" pathLength="1" d="M180 102C176 124 184 136 180 156"/>
+            <path class="dim dr" style="--i:2" pathLength="1" d="M210 102C210 136 300 128 300 156"/>
+            <path class="flow" d="M150 102C150 136 60 128 60 162"/>
+            <path class="flow" style="animation-delay:-.5s" d="M180 102C176 124 184 136 180 156"/>
+            <path class="flow" style="animation-delay:-1s" d="M210 102C210 136 300 128 300 156"/>
+            <circle class="pkt" r="3" filter="url(#glow-redes)"><animateMotion dur="3.4s" repeatCount="indefinite" path="M150 102C150 136 60 128 60 162"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.4s" repeatCount="indefinite"/></circle>
+            <circle class="pkt" r="3" filter="url(#glow-redes)"><animateMotion dur="2.6s" begin="-1.2s" repeatCount="indefinite" path="M180 102C176 124 184 136 180 156"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.6s" begin="-1.2s" repeatCount="indefinite"/></circle>
+            <circle class="pkt" r="3" filter="url(#glow-redes)"><animateMotion dur="3.8s" begin="-2s" repeatCount="indefinite" path="M210 102C210 136 300 128 300 156"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="3.8s" begin="-2s" repeatCount="indefinite"/></circle>
+            <!-- punto de acceso con ondas -->
+            <circle class="dr" style="--i:3" pathLength="1" cx="60" cy="172" r="10"/>
+            <circle class="fa" cx="60" cy="172" r="2.6"/>
+            <g class="wifi"><path d="M43.2 157.9A22 22 0 0 0 43.2 186.1M76.8 157.9A22 22 0 0 1 76.8 186.1"/></g>
+            <g class="wifi w2"><path d="M36.3 152.1A31 31 0 0 0 36.3 191.9M83.7 152.1A31 31 0 0 1 83.7 191.9"/></g>
+            <!-- equipo y portátil -->
+            <rect class="dr" style="--i:3" pathLength="1" x="162" y="156" width="36" height="24" rx="6"/>
+            <path class="dim" d="M180 180V188M170 189Q180 186 190 189"/>
+            <rect class="dr" style="--i:3" pathLength="1" x="286" y="156" width="28" height="18" rx="5"/>
+            <path class="dim" d="M278 181Q300 187 322 181"/>
+            <text class="t" x="60" y="205" text-anchor="middle">Wi-Fi</text>
+            <text class="t" x="180" y="205" text-anchor="middle">Equipo</text>
+            <text class="t" x="300" y="205" text-anchor="middle">Portátil</text>
           </svg>
         </div>
       </div>
