@@ -99,6 +99,17 @@
     }, { passive: true });
   }
 
+  /* Principios: luz difusa que sigue al puntero dentro de cada columna */
+  if (!reduce && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".values li").forEach((li) => {
+      li.addEventListener("pointermove", (e) => {
+        const r = li.getBoundingClientRect();
+        li.style.setProperty("--px", (e.clientX - r.left) + "px");
+        li.style.setProperty("--py", (e.clientY - r.top) + "px");
+      }, { passive: true });
+    });
+  }
+
   /* Formulario: se envía a Web3Forms (api.web3forms.com), que lo entrega por correo a
      ventas@ryodan.com.mx. La llave (access_key, en el HTML) es pública por diseño. */
   const form = document.getElementById("form");
