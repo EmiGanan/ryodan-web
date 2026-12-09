@@ -21,7 +21,7 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 
   /* Escalonado: cada hijo recibe su posición para retrasar su entrada */
-  document.querySelectorAll(".caps__grid, .steps, .values__in").forEach((group) => {
+  document.querySelectorAll(".caps__grid, .steps, .values__in, .svc-list, .brands").forEach((group) => {
     Array.from(group.children).forEach((child, i) => child.style.setProperty("--i", i));
   });
 
@@ -120,6 +120,14 @@
     const etiqueta = boton.querySelector(".cta__label");
     const textoBoton = etiqueta.innerHTML;
     const hecho = form.querySelector(".form__done");
+
+    /* Si llega desde la página de un servicio (index.html?servicio=redes), lo deja elegido */
+    const pedido = new URLSearchParams(location.search).get("servicio");
+    if (pedido) {
+      const llano = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+      const opcion = Array.from(form.elements.Servicio.options).find((o) => llano(o.value) === llano(pedido));
+      if (opcion) opcion.selected = true;
+    }
 
     const avisar = (txt, error) => {
       estado.textContent = txt;
